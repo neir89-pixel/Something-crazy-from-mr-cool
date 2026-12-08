@@ -1,0 +1,2045 @@
+@font-face {
+  font-family: "Bolgek";
+  src: url("fonts/bolgek.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bidenatrial";
+  src: url("fonts/bidenatrial.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "korolis";
+  src: url("fonts/korolis.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Handmade Alphabet";
+  src: url("fonts/Handmade Alphabet.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "GreatVibes Regular";
+  src: url("fonts/GreatVibes Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aubrey Regular";
+  src: url("fonts/Aubrey Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rosalie Arabela";
+  src: url("fonts/Rosalie Arabela.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OrangeAvenueDEMO Regular";
+  src: url("fonts/OrangeAvenueDEMO Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Allura Regular";
+  src: url("fonts/Allura Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Aesthe DEMO";
+  src: url("fonts/Aesthe DEMO.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  background: #091a3b;
+}
+.site-shell {
+  width: min(100vw, 177.8646vh);
+  aspect-ratio: 1366 / 768;
+  position: relative;
+  overflow: hidden;
+  background: #f5f0e8;
+  container-type: inline-size;
+  box-shadow: 0 18px 60px rgba(0,0,0,.28);
+}
+
+.page {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.97);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s ease,
+    visibility 0.65s;
+}
+
+.page.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.page-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.hotspot {
+  position: absolute;
+  z-index: 5;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 999px;
+  -webkit-tap-highlight-color: transparent;
+}
+.hotspot:focus-visible {
+  outline: 3px solid #dceeff;
+  outline-offset: 3px;
+}
+.nav-button {
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(7, 27, 58, .55);
+  background: rgba(248, 241, 225, .96);
+  color: #101b50;
+  box-shadow: 0 3px 9px rgba(7, 27, 58, .22);
+  font: 600 clamp(10px, 1.45vw, 19px)/1 Georgia, serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  padding: 0 5px;
+}
+.nav-button:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+.nav-button:active { transform: scale(.97); }
+.continue-one { left: 83.9%; top: 90.6%; width: 14.3%; height: 7.2%; }
+.celebrate-button {
+  left: 69.2%;
+  top: 91.0%;
+  width: 13.3%;
+  height: 6.6%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(7, 27, 58, .55);
+  background: rgba(248, 241, 225, .96);
+  color: #101b50;
+  box-shadow: 0 3px 9px rgba(7, 27, 58, .22);
+  font: 600 clamp(10px, 1.45vw, 19px)/1 Georgia, serif;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.celebrate-button:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+.celebrate-button:active { transform: scale(.97); }
+.continue-two { left: 83.2%; top: 90.0%; width: 15.3%; height: 8.0%; }
+.back-three { left: 83.4%; top: 91.5%; width: 15.0%; height: 7.5%; }
+.confetti {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 4/5) {
+  body { align-items: start; }
+  .site-shell {
+    width: 100vw;
+    margin-top: max(0px, calc((100svh - 56.25vw) / 2));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page { transition: none; }
+}
+
+/* =================================
+   BIRTHDAY MUSIC PLAYER
+================================= */
+
+.music-player {
+  position: fixed;
+  bottom: 18px;
+  left: 18px;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 10px 16px;
+  border-radius: 40px;
+
+  background: rgba(9, 26, 59, 0.94);
+  border: 1px solid rgba(220, 238, 255, 0.4);
+
+  color: #f5eee1;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+
+  font-family: Georgia, serif;
+}
+
+#music-toggle {
+  border: none;
+  background: #f5eee1;
+  color: #091a3b;
+
+  padding: 9px 14px;
+  border-radius: 30px;
+
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-weight: bold;
+
+  transition: transform 0.25s ease,
+              background 0.25s ease;
+}
+
+#music-toggle:hover {
+  transform: translateY(-2px);
+  background: white;
+}
+
+.music-title {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.music-player.playing {
+  animation: musicGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes musicGlow {
+  from {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  }
+  to {
+    box-shadow: 0 5px 25px rgba(169,216,245,0.35);
+  }
+}
+
+@media (max-width: 600px) {
+  .music-player {
+    bottom: 10px;
+    left: 10px;
+    padding: 7px 10px;
+    gap: 7px;
+  }
+
+  .music-title {
+    font-size: 11px;
+  }
+}
+
+/* Scrapbook page entrance animation */
+
+.page .page-art {
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 0.9s ease 0.15s,
+    transform 1s cubic-bezier(0.2, 0.7, 0.3, 1) 0.15s;
+}
+
+.page.active .page-art {
+  opacity: 1;
+  transform: scale(1);
+}
+/* ================================
+   FIRST PAGE — TOP LEFT LABEL
+================================ */
+
+.birthday-label {
+  position: absolute;
+
+  /* Canva position */
+  left: 0.7cqw;
+  top: 2.086cqw;
+
+  /* Canva dimensions */
+  width: 22.584cqw;
+  height: 3.424cqw;
+
+  /* Font */
+  font-family: "Handmade Alphabet", cursive;
+  font-size: 1.290cqw;
+  font-weight: normal;
+  line-height: 1;
+
+  text-align: center;
+  white-space: nowrap;
+
+  color: #101b50;
+  z-index: 3;
+}
+
+/* =================================
+   PAGE 01 — HAPPY BIRTHDAY HEADING
+================================= */
+
+.main-birthday-heading {
+  position: absolute;
+
+  /* Canva position */
+  left: 10.698cqw;
+  top: 4.145cqw;
+
+  /* Canva dimensions */
+  width: 76.523cqw;
+  height: 11.445cqw;
+
+  /* Font */
+  font-family: "bidenatrial", cursive;
+  font-size: 8.2cqw;
+  font-weight: normal;
+  line-height: 1.2;
+
+  text-align: center;
+  white-space: nowrap;
+
+background: linear-gradient(
+    180deg,
+    #000000,
+    #3533cd
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  z-index: 3;
+}
+
+/* =================================
+   PAGE 01 — MISS RIDDHIMA
+================================= */
+
+.miss-riddhima-heading {
+  position: absolute;
+
+  left: 10.698cqw;
+  top: 15.279cqw;
+
+  width: 76.523cqw;
+  height: 11.443cqw;
+
+  font-family: "Bidenatrial", cursive;
+  font-size: 8.2cqw;
+  font-weight: normal;
+  line-height: 1.2;
+
+  text-align: center;
+  white-space: nowrap;
+
+ background: linear-gradient(
+    180deg,
+    #000000,
+    #3533cd
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  z-index: 3;
+}
+
+
+/* =================================
+   PAGE 01 — ANNOUNCEMENT
+================================= */
+
+.birthday-announcement {
+  position: absolute;
+
+  left: 42.453cqw;
+  top: 27.265cqw;
+
+  width: 55.824cqw;
+  height: 7.559cqw;
+
+  font-family: "korolis", cursive;
+  font-size: 2.437cqw;
+  font-weight: normal;
+  line-height: 1;
+
+background: linear-gradient(
+    90deg,
+    #000000,
+    #3533cd
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  z-index: 3;
+}
+
+
+/* Horizontal line under announcement */
+
+.announcement-line {
+  position: absolute;
+
+  left: 59.019cqw;
+  top: 34.612cqw;
+
+  width: 31.962cqw;
+  height: 1px;
+
+background: linear-gradient(
+    90deg,
+    #000000,
+    #3533cd
+  );
+  z-index: 3;
+}
+
+
+/* =================================
+   PAGE 01 — 18TH BIRTHDAY
+================================= */
+
+.eighteenth-birthday {
+  position: absolute;
+
+  left: 50.577cqw;
+  top: 38.010cqw;
+
+  width: 46.008cqw;
+  height: 4.400cqw;
+
+  font-family: "korolis", cursive;
+  font-size: 3.867cqw;
+  font-weight: normal;
+  line-height: 1.2;
+
+  text-align: center;
+  white-space: nowrap;
+
+background: linear-gradient(
+    180deg,
+    #000000,
+    #3533cd
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  z-index: 3;
+}
+
+
+/* =================================
+   PAGE 01 — ICONIC LABEL
+================================= */
+
+.iconic-label {
+  position: absolute;
+
+  left: 62.874cqw;
+  top: 45.791cqw;
+
+  width: 22.928cqw;
+  height: 3.682cqw;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "korolis", cursive;
+  font-size: 1.718cqw;
+  font-weight: normal;
+  line-height: 1;
+
+  white-space: nowrap;
+
+  color: #0c174c;
+
+  background: #f5eee1;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 3px 8px rgba(1, 9, 21, 0.35),
+    0 0 5px rgba(0, 5, 8, 0.7);
+
+  z-index: 3;
+}
+
+/* =================================
+   PAGE 01 — IMAGE ELEMENTS
+================================= */
+
+.birthday-image {
+
+  position: absolute;
+  left: -0.515471%;
+  top: 41.8149%;
+  width: 37%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(0deg);
+  z-index: 3;
+
+}
+
+.birthday-image-2 {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  z-index: 4;
+}
+
+.birthday-image-3 {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  z-index: 1;
+}
+
+.birthday-image-4 {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  z-index: 1;
+}
+
+.birthday-image-5 {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  z-index: 1;
+}
+
+.birthday-image-6 {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  z-index: 1;
+}
+
+.birthday-image-7 {
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  z-index: 1;
+}
+
+/* =================================
+   TEXT — CINEMATIC ENTRANCE
+================================= */
+
+/* ANNOUNCEMENT — Gentle fade and rise */
+
+.birthday-announcement {
+  transform: translateY(1.2cqw);
+  filter: blur(3px);
+}
+
+.page.active .birthday-announcement {
+  animation: announcementReveal 1.3s cubic-bezier(0.16, 1, 0.3, 1)
+    1.6s both;
+}
+
+
+/* DECORATIVE LINE — Draw across */
+
+.announcement-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.page.active .announcement-line {
+  animation: lineReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1)
+    2.35s both;
+}
+
+
+/* 18TH BIRTHDAY — Gentle celebratory pop */
+
+.eighteenth-birthday {
+  transform: translateY(1cqw) scale(0.94);
+  filter: blur(3px);
+}
+
+.page.active .eighteenth-birthday {
+  animation: birthdayReveal 1s cubic-bezier(0.16, 1, 0.3, 1)
+    2s both;
+}
+
+
+/* ICONIC LABEL — Sticker-like entrance */
+
+.iconic-label {
+  transform: translateY(1.2cqw) scale(0.9) rotate(-2deg);
+}
+
+.page.active .iconic-label {
+  animation: stickerReveal 1s cubic-bezier(0.16, 1, 0.3, 1)
+    2.35s both;
+}
+
+
+/* =================================
+   KEYFRAMES
+================================= */
+
+@keyframes announcementReveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.2cqw);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes lineReveal {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+
+@keyframes birthdayReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(1cqw) scale(0.94);
+    filter: blur(3px);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translateY(0) scale(1.025);
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+
+@keyframes stickerReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(1.2cqw) scale(0.9) rotate(-2deg);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translateY(-0.25cqw) scale(1.04) rotate(1deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+
+/* =================================
+   REDUCED MOTION
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-announcement,
+  .eighteenth-birthday,
+  .iconic-label {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .announcement-line {
+    animation: none !important;
+    transform: scaleX(1);
+  }
+}
+
+/* =================================
+   PHOTO 1–4 — CINEMATIC SCRAPBOOK
+================================= */
+
+/* Initial states */
+
+.birthday-image,
+.birthday-image-2,
+.birthday-image-3,
+.birthday-image-4 {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+
+/* PHOTO 1 — Soft zoom */
+
+.birthday-image {
+  transform: scale(0.94);
+}
+
+.page.active .birthday-image {
+  animation: photoZoomIn 2s cubic-bezier(0.16, 1, 0.3, 1)
+    0.4s both;
+}
+
+
+/* PHOTO 2 — Slide from right */
+
+.birthday-image-2 {
+  transform: translateX(2.5cqw);
+}
+
+.page.active .birthday-image-2 {
+  animation: photoSlideRight 1s cubic-bezier(0.16, 1, 0.3, 1)
+    0.9s both;
+}
+
+
+/* PHOTO 3 — Gentle rise */
+
+.birthday-image-3 {
+  transform: translateY(2.5cqw);
+}
+
+.page.active .birthday-image-3 {
+  animation: photoRise 1.25s cubic-bezier(0.16, 1, 0.3, 1)
+    1s both;
+}
+
+
+/* PHOTO 4 — Soft pop */
+
+.birthday-image-4 {
+  transform: scale(0.92);
+}
+
+.page.active .birthday-image-4 {
+  animation: photoSoftPop 1.25s cubic-bezier(0.16, 1, 0.3, 1)
+    1.6s both;
+}
+
+
+/* =================================
+   KEYFRAMES
+================================= */
+
+@keyframes photoZoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+@keyframes photoSlideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(2.5cqw);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+@keyframes photoRise {
+  0% {
+    opacity: 0;
+    transform: translateY(2.5cqw);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes photoSoftPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.015);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-image,
+  .birthday-image-2,
+  .birthday-image-3,
+  .birthday-image-4 {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =================================
+   BIRTHDAY HEADINGS — WIPE ANIMATION
+================================= */
+
+.main-birthday-heading,
+.miss-riddhima-heading {
+  clip-path: inset(0 100% 0 0);
+  will-change: clip-path;
+}
+
+.main-birthday-heading.wipe-reveal,
+.miss-riddhima-heading.wipe-reveal {
+  animation: headingWipe 1.15s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+@keyframes headingWipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .main-birthday-heading,
+  .miss-riddhima-heading {
+    clip-path: none;
+    animation: none !important;
+  }
+}
+
+/* =================================
+   PAGE 03 — PERSONAL BIRTHDAY NOTE
+================================= */
+
+/* TOP HEADING */
+
+.page-three-heading {
+  position: absolute;
+  left: 8.975cqw;
+  top: 1.096cqw;
+  width: 21.025cqw;
+  height: 2.833cqw;
+  -webkit-text-stroke: 0.2px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Allura Regular", cursive;
+  font-size: 2.594cqw;
+  font-weight: normal;
+  line-height: 1;
+
+  background: linear-gradient(
+    90deg,
+    #000000,
+    #3533cd
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  z-index: 3;
+  white-space: nowrap;
+
+}
+
+/* UNDERLINE */
+
+.page-three-underline {
+  position: absolute;
+  left: 1.860cqw;
+  top: 3.170cqw;
+  width: 19.312cqw;
+  height: 1px;
+  -webkit-text-stroke: 0.2px;
+
+  background: #091a3b;
+  z-index: 3;
+}
+
+/* GREETING */
+
+.page-three-greeting {
+  position: absolute;
+  left: 2.855cqw;
+  top: 5cqw;
+  width: 38.84cqw;
+  height: 1.560cqw;
+
+  font-family: "Aubrey Regular", sans-serif;
+  font-size: 1.120cqw;
+  font-weight: normal;
+  line-height: 1.2;
+
+  color: #FCF8F1;
+  z-index: 3;
+}
+
+/* MAIN NOTE */
+
+.page-three-note {
+  position: absolute;
+  left: 1.911cqw;
+  top: 6.640cqw;
+  width: 56.494cqw;
+  height: 47.314cqw;
+
+  overflow: hidden;
+
+  font-family: "Aubrey Regular", sans-serif;
+  font-size: 1.010cqw;
+  font-weight: normal;
+  line-height: 1.38;
+
+  color: #FCF8F1;
+  z-index: 3;
+}
+
+.page-three-note p {
+  margin: 0 0 0.85em;
+}
+/* PAGE 3 — ADDITIONAL TEXT ELEMENTS */
+
+/* Reading note */
+.page-three-reading-note {
+  position: absolute;
+  left: 29.85cqw;
+  top: 1.599cqw;
+  width: 45.17cqw;
+  height: 1.493cqw;
+
+  font-family: "bolgek", sans-serif;
+  font-size: 1.074cqw;
+  font-weight: normal;
+
+  display: flex;
+  align-items: center;
+
+  color: #000000;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* Timeline heading */
+.page-three-timeline-title {
+  position: absolute;
+  left: 63.98cqw;
+  top: 4.288cqw;
+  width: 18.24cqw;
+  height: 5.512cqw;
+  -webkit-text-stroke: 0.2px;
+
+  font-family: "Allura Regular", cursive;
+  font-size: 5.492cqw;
+  font-weight: normal;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+ background: linear-gradient(
+    90deg,
+    #000000,
+    #3533cd
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  z-index: 3;
+  white-space: nowrap;
+
+}
+
+/* Timeline chapter labels */
+.timeline-chapter {
+  position: absolute;
+  left: 66.61cqw;
+
+  font-family: "korolis", cursive;
+  font-size: 0.837cqw;
+  font-weight: normal;
+
+  display: flex;
+  align-items: center;
+
+  color: #FCF8F1;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.chapter-one {
+  top: 8.81cqw;
+  width: 10.424cqw;
+  height: 1.084cqw;
+}
+
+.chapter-two {
+  top: 20.615cqw;
+  width: 9.985cqw;
+  height: 1.018cqw;
+}
+
+.chapter-three {
+  top: 32.328cqw;
+  width: 10.249cqw;
+  height: 1.018cqw;
+}
+
+.chapter-four {
+  top: 44.348cqw;
+  width: 6.501cqw;
+  height: 1.018cqw;
+}
+
+/* PAGE 3 — TIMELINE ENTRY HEADINGS */
+
+.timeline-entry-title {
+  position: absolute;
+  font-family: "bolgek", sans-serif;
+  font-size: 1.313cqw;
+  font-weight: normal;
+  line-height: 1.3;
+
+  display: flex;
+  align-items: center;
+
+  color: #FCF8F1;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+.entry-title-one {
+  left: 71.582cqw;
+  top: 9.839cqw;
+  width: 14.700cqw;
+  height: 1.750cqw;
+}
+
+.entry-title-two {
+  left: 71.449cqw;
+  top: 21.634cqw;
+  width: 17.336cqw;
+  height: 1.750cqw;
+}
+
+.entry-title-three {
+  left: 71.449cqw;
+  top: 33.353cqw;
+  width: 17.336cqw;
+  height: 1.750cqw;
+}
+
+.entry-title-four {
+  left: 73.367cqw;
+  top: 44.900cqw;
+  width: 12.116cqw;
+  height: 1.750cqw;
+}
+
+
+/* PAGE 3 — TIMELINE ENTRY DESCRIPTIONS */
+
+.timeline-entry-description {
+  position: absolute;
+  font-family: "korolis", cursive;
+  font-size: 0.637cqw;
+  font-weight: normal;
+  line-height: 1.35;
+
+  color: #FCF8F1;
+  white-space: pre-line;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.entry-description-one {
+  left: 66.464cqw;
+  top: 10.588cqw;
+  width: 27.335cqw;
+  height: 6.791cqw;
+}
+
+.entry-description-two {
+  left: 66.464cqw;
+  top: 22.462cqw;
+  width: 27.335cqw;
+  height: 6.791cqw;
+}
+
+.entry-description-three {
+  left: 66.464cqw;
+  top: 34.102cqw;
+  width: 27.335cqw;
+  height: 6.791cqw;
+}
+
+.entry-description-four {
+  left: 66.464cqw;
+  top: 45.940cqw;
+  width: 27.335cqw;
+  height: 6.791cqw;
+}
+
+
+/* =================================
+   PAGE 3 — BACKGROUND PANELS
+================================= */
+
+/* Large birthday letter panel */
+.page-three-letter-panel {
+  position: absolute;
+
+  left: 1.025cqw;
+  top: 3.8cqw;
+
+  width: 58.93cqw;
+  height: 49.7cqw;
+
+  background: rgba(96, 123, 150, 0.96);
+
+  border-radius: 2.5cqw;
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+
+/* Timeline background panels */
+.timeline-panel {
+  position: absolute;
+  left: 65.89cqw;
+
+  width: 28.48cqw;
+  height: 9.37cqw;
+
+  background: rgba(96, 123, 150, 0.96);
+  border-radius: 0 2.5cqw 2.5cqw 0;
+
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Circular gradient accent */
+.timeline-panel::before {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 0.3cqw;
+  height: 100%;
+
+  background: radial-gradient(
+    circle at 0% 0%,
+    #000000 0%,
+    #3533cd 100%
+  );
+
+  border-radius: 2.5cqw 0 0 2.5cqw;
+}
+
+
+/* Individual panel positions */
+.timeline-panel-one {
+  top: 8.63cqw;
+}
+
+.timeline-panel-two {
+  top: 20.32cqw;
+}
+
+.timeline-panel-three {
+  top: 32.02cqw;
+}
+
+.timeline-panel-four {
+  top: 43.72cqw;
+}
+
+
+/* FLOATING DECORATIVE PAGE 03 IMAGES */
+
+.floating-image {
+
+  position: absolute;
+  left: 90.303%;
+  top: 74.0251%;
+  width: 10%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(0deg);
+  z-index: 4;
+
+}
+
+.floating-image-1 {
+
+  position: absolute;
+  left: 50.5545%;
+  top: 74.8238%;
+  width: 11%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(49deg);
+  z-index: 4;
+
+}
+
+.floating-image-2 {
+
+  position: absolute;
+  left: 37.4908%;
+  top: 13.3009%;
+  width: 43%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(26deg);
+  z-index: 1;
+
+}
+
+
+/* ==========================================
+   PAGE 3 — COMPLETE ANIMATION SYSTEM
+========================================== */
+
+/* ------------------------------------------
+   1. ANIMATION SPEED SETTINGS
+   Change these values whenever you want.
+------------------------------------------ */
+
+:root {
+  --disc-spin-speed: 12s;
+
+  --chibi-float-speed: 3.5s;
+
+  --letter-panel-speed: 1.1s;
+  --timeline-panel-speed: 0.9s;
+}
+
+
+/* ------------------------------------------
+   2. MAIN LETTER PANEL
+   Expands from left to right.
+------------------------------------------ */
+
+@keyframes letterPanelReveal {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.page.active .page-three-letter-panel {
+  transform-origin: left center;
+  animation: letterPanelReveal var(--letter-panel-speed)
+    cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+
+/* ------------------------------------------
+   3. TEXT PAN ANIMATION
+   Slides in from left to right.
+------------------------------------------ */
+
+@keyframes textPanReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-3cqw);
+    filter: blur(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+
+/* Main heading */
+
+.page.active .page-three-heading {
+  animation: textPanReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1)
+    0.25s both;
+}
+
+
+/* Underline */
+
+@keyframes underlineReveal {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.page.active .page-three-underline {
+  transform-origin: left center;
+  animation: underlineReveal 0.9s ease 0.65s both;
+}
+
+
+/* Greeting */
+
+.page.active .page-three-greeting {
+  animation: textPanReveal 1s cubic-bezier(0.16, 1, 0.3, 1)
+    0.75s both;
+}
+
+
+/* Reading note */
+
+.page.active .page-three-reading-note {
+  animation: textPanReveal 1s cubic-bezier(0.16, 1, 0.3, 1)
+    0.8s both;
+}
+
+
+/* Individual paragraphs */
+
+.page-three-note p {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.page.active .page-three-note p:nth-child(1) {
+  animation: textPanReveal 1.1s ease 1s both;
+}
+
+.page.active .page-three-note p:nth-child(2) {
+  animation: textPanReveal 1.1s ease 1.35s both;
+}
+
+.page.active .page-three-note p:nth-child(3) {
+  animation: textPanReveal 1.1s ease 1.7s both;
+}
+
+.page.active .page-three-note p:nth-child(4) {
+  animation: textPanReveal 1.1s ease 2.05s both;
+}
+
+.page.active .page-three-note p:nth-child(5) {
+  animation: textPanReveal 1.1s ease 2.4s both;
+}
+
+.page.active .page-three-note p:nth-child(6) {
+  animation: textPanReveal 1.1s ease 2.75s both;
+}
+
+.page.active .page-three-note p:nth-child(7) {
+  animation: textPanReveal 1.1s ease 3.1s both;
+}
+
+.page.active .page-three-note p:nth-child(8) {
+  animation: textPanReveal 0.8s ease-out 3.45s both;
+}
+
+/* ------------------------------------------
+   4. TIMELINE TITLE
+------------------------------------------ */
+
+.page.active .page-three-timeline-title {
+  animation: textPanReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1)
+    0.45s both;
+}
+
+
+/* ------------------------------------------
+   5. TIMELINE PANELS
+   Each panel expands separately.
+------------------------------------------ */
+
+@keyframes timelinePanelReveal {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.timeline-panel {
+  transform-origin: left center;
+}
+
+.page.active .timeline-panel-one {
+  animation: timelinePanelReveal var(--timeline-panel-speed)
+    cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
+}
+
+.page.active .timeline-panel-two {
+  animation: timelinePanelReveal var(--timeline-panel-speed)
+    cubic-bezier(0.16, 1, 0.3, 1) 1.4s both;
+}
+
+.page.active .timeline-panel-three {
+  animation: timelinePanelReveal var(--timeline-panel-speed)
+    cubic-bezier(0.16, 1, 0.3, 1) 1.9s both;
+}
+
+.page.active .timeline-panel-four {
+  animation: timelinePanelReveal var(--timeline-panel-speed)
+    cubic-bezier(0.16, 1, 0.3, 1) 2.4s both;
+}
+
+
+/* ------------------------------------------
+   6. TIMELINE TEXT
+   Each group follows its own panel.
+------------------------------------------ */
+
+.page.active .chapter-one,
+.page.active .entry-title-one,
+.page.active .entry-description-one {
+  animation: textPanReveal 1s ease 1.05s both;
+}
+
+.page.active .chapter-two,
+.page.active .entry-title-two,
+.page.active .entry-description-two {
+  animation: textPanReveal 1s ease 1.55s both;
+}
+
+.page.active .chapter-three,
+.page.active .entry-title-three,
+.page.active .entry-description-three {
+  animation: textPanReveal 1s ease 2.05s both;
+}
+
+.page.active .chapter-four,
+.page.active .entry-title-four,
+.page.active .entry-description-four {
+  animation: textPanReveal 1s ease 2.55s both;
+}
+
+
+/* ------------------------------------------
+   7. CHIBI — GENTLE FLOATING
+------------------------------------------ */
+
+@keyframes chibiFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-4deg);
+  }
+
+  50% {
+    transform: translateY(-1.1cqw) rotate(2deg);
+  }
+}
+
+.page.active .floating-image {
+  animation: chibiFloat var(--chibi-float-speed)
+    ease-in-out infinite;
+}
+
+
+/* ------------------------------------------
+   9. DISC — CONTINUOUS ROTATION
+------------------------------------------ */
+
+@keyframes discRotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.page.active .floating-image-2 {
+  transform-origin: center center;
+  animation: discRotation var(--disc-spin-speed)
+    linear infinite;
+}
+
+
+/* ------------------------------------------
+   10. ACCESSIBILITY
+------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .page.active .page-three-heading,
+  .page.active .page-three-underline,
+  .page.active .page-three-greeting,
+  .page.active .page-three-reading-note,
+  .page.active .page-three-note p,
+  .page.active .page-three-timeline-title,
+  .page.active .timeline-panel,
+  .page.active .timeline-chapter,
+  .page.active .timeline-entry-title,
+  .page.active .timeline-entry-description,
+  .page.active .floating-image,
+  .page.active .floating-image-1,
+  .page.active .floating-image-2,
+  .page.active .page-three-letter-panel {
+    animation: none !important;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+
+/* =================================
+   PAGE 02 — TEXT ELEMENTS
+================================= */
+
+#page-2 .page-two-title,
+#page-2 .page-two-credit,
+#page-2 .page-two-name,
+#page-2 .page-two-unlocked,
+#page-2 .page-two-signature,
+#page-2 .page-two-message {
+  position: absolute;
+  display: block;
+  color: #101b50;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 1;
+}
+
+/* MAIN TITLE */
+#page-2 .page-two-title {
+  left: 19.414%;
+  top: 3.633%;
+  width: 57.995%;
+  height: 12.721%;
+  -webkit-text-stroke: 0.6px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: "Bidenatrial", cursive;
+  font-size: 6.5cqw;
+  text-align: center;
+  white-space: nowrap;
+
+  background: linear-gradient(
+    180deg,
+    #000000,
+    #3533cd
+  );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+}
+
+/* PHOTO CREDIT */
+#page-2 .page-two-credit {
+  left: 2.474%;
+  top: 1.232%;
+  width: 10.857%;
+  height: 2.904%;
+
+  font-family: "Aubrey Regular", sans-serif;
+  font-size: 1.6cqw;
+}
+
+/* MISS BAKBAK */
+#page-2 .page-two-name {
+  left: 9.326%;
+  top: 4.336%;
+  width: 7.943%;
+  height: 2.904%;
+
+  font-family: "Aubrey Regular", sans-serif;
+  font-size: 1.6cqw;
+}
+
+/* NEW AGE UNLOCKED */
+#page-2 .page-two-unlocked {
+  left: 27.595%;
+  top: 21.239%;
+  width: 9.868%;
+  height: 1.81%;
+
+  font-family: "Aubrey Regular", sans-serif;
+  font-size: 1cqw;
+}
+
+/* SIGNATURE */
+#page-2 .page-two-signature {
+  left: 32.256%;
+  top: 29.506%;
+  width: 5.754%;
+  height: 1.237%;
+
+  font-family: "Aubrey Regular", sans-serif;
+  font-size: 0.85cqw;
+}
+
+/* PERSONAL MESSAGE */
+#page-2 .page-two-message {
+  left: 25.403%;
+  top: 21.583%;
+  width: 11.6cqw;
+  height: 6.823%;
+
+  font-family: "Aubrey Regular", sans-serif;
+  font-size: 0.85cqw;
+  line-height: 1.35;
+  white-space: pre-line;
+}
+
+/* =================================
+   PAGE 2 - INDIVIDUAL IMAGE LAYERS
+================================= */
+
+#page-2 .photo-layer-1 {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 3;
+    pointer-events: none;
+}
+#page-2 .photo-layer-2 {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 5;
+    pointer-events: none;
+}
+#page-2 .photo-layer-3 {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 4;
+    pointer-events: none;
+}
+#page-2 .photo-layer-4 {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#page-2 .photo-layer-5 {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 3;
+    pointer-events: none;
+}
+#page-2 .photo-layer-6 {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 5;
+    pointer-events: none;
+}
+#page-2 .photo-layer-7 {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 4;
+    pointer-events: none;
+}
+#page-2 .photo-layer-8 {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#page-2 .photo-layer-9 {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 3;
+    pointer-events: none;
+}
+#page-2 .photo-layer-10 {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 5;
+    pointer-events: none;
+}
+#page-2 .photo-layer-11 {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 4;
+    pointer-events: none;
+}
+#page-2 .photo-layer-12 {
+
+  position: absolute;
+  left: 39.999%;
+  top: 18.7929%;
+  width: 20%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(0deg);
+  z-index: 1;
+
+}
+#page-2 .photo-layer-13 {
+
+  position: absolute;
+  left: 33.7836%;
+  top: 19.158%;
+  width: 31%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(0deg);
+  z-index: 1;
+
+}
+#page-2 .photo-layer-14 {
+ 
+  position: absolute;
+  left: 63.9208%;
+  top: 71.2406%;
+  width: 27%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(0deg);
+  z-index: 1;
+}
+#page-2 .photo-layer-15 {
+
+  position: absolute;
+  left: 20.8534%;
+  top: 12.2584%;
+  width: 21%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(0deg);
+  z-index: 1;
+
+}
+#page-2 .photo-layer-16 {
+
+    position: absolute;
+  left: 63.171%;
+  top: 81.5916%;
+  width: 10%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(-14deg);
+  z-index: 6;
+
+}
+#page-2 .photo-layer-17 {
+
+  position: absolute;
+  left: 90.303%;
+  top: 74.0251%;
+  width: 10%;
+  height: auto;
+  opacity: 0;
+  transform: rotate(0deg);
+  z-index: 0;
+
+}
+#page-2 .photo-layer-18 {
+
+  position: absolute;
+  left: -0.521377%;
+  top: 70.6842%;
+  width: 23%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(0deg);
+  z-index: 6;
+
+}
+
+#page-2 .photo-layer-19 {
+
+  position: absolute;
+  left: 57.2031%;
+  top: 22.6168%;
+  width: 25%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(0deg);
+  z-index: 1;
+
+}
+#page-2 .photo-layer-20 {
+
+  position: absolute;
+  left: 20.2792%;
+  top: 50.6131%;
+  width: 31%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(1deg);
+  z-index: 20;
+
+}
+#page-2 .photo-layer-21 {
+
+  position: absolute;
+  left: 10.2036%;
+  top: 8.5098%;
+  width: 90%;
+  height: auto;
+  opacity: 1;
+  transform: rotate(0deg);
+  z-index: 5;
+
+}
+
+
+/* =========================================
+   PAGE 2 — SMOOTH RISE + FADE TRANSITIONS
+========================================= */
+
+@keyframes pageTwoReveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* Page 2 heading */
+#page-2.page-two-animate .page-two-title {
+  animation: pageTwoReveal 1s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: 0.1s;
+}
+
+/* Photos 1–3 */
+#page-2.page-two-animate .photo-layer-1,
+#page-2.page-two-animate .photo-layer-2,
+#page-2.page-two-animate .photo-layer-3 {
+  animation: pageTwoReveal 1s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: 0.2s;
+}
+
+/* Photos 4–6 */
+#page-2.page-two-animate .photo-layer-4,
+#page-2.page-two-animate .photo-layer-5,
+#page-2.page-two-animate .photo-layer-6 {
+  animation: pageTwoReveal 1s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: 0.4s;
+}
+
+/* Photos 7–11 */
+#page-2.page-two-animate .photo-layer-7,
+#page-2.page-two-animate .photo-layer-8,
+#page-2.page-two-animate .photo-layer-9,
+#page-2.page-two-animate .photo-layer-10,
+#page-2.page-two-animate .photo-layer-11 {
+  animation: pageTwoReveal 1s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: 0.6s;
+}
+
+/* PHOTO 12 — Continuous Rotation */
+
+@keyframes photo12Rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#page-2.page-two-animate .photo-layer-12 {
+  transform-origin: center center;
+  animation: photo12Rotate 18s linear infinite;
+}
+
+/* Photos 13, 14, 16, 18–21 */
+#page-2.page-two-animate .photo-layer-13,
+#page-2.page-two-animate .photo-layer-14,
+#page-2.page-two-animate .photo-layer-16,
+#page-2.page-two-animate .photo-layer-18,
+#page-2.page-two-animate .photo-layer-19,
+#page-2.page-two-animate .photo-layer-20,
+#page-2.page-two-animate .photo-layer-21 {
+  animation: pageTwoReveal 1s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: 0.8s;
+}
+
+/* SAME transition and timing for all four */
+#page-2.page-two-animate .photo-layer-15,
+#page-2.page-two-animate .page-two-unlocked,
+#page-2.page-two-animate .page-two-signature,
+#page-2.page-two-animate .page-two-message {
+  animation: pageTwoReveal 1s cubic-bezier(.22, 1, .36, 1) both;
+  animation-delay: 1s;
+}
+
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #page-2.page-two-animate * {
+    animation: none !important;
+    translate: none !important;
+  }
+}

@@ -1,0 +1,1 @@
+Replace index.html, style.css, and script.js in your existing website folder with these files. Keep your existing assets/ and fonts/ folders unchanged. Page 3 text is not added in this update; its existing background and navigation are preserved. The heading burst now animates each complete text heading, preserving connected script lettering.
